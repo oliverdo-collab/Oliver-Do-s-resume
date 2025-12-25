@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-scale=1.0">
+  <title>Trang chủ | VNC Office</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      overflow-x: hidden;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 15px 70px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.8s ease;
+    }
+
+    .logo {
+      color: teal;
+      font-size: 1.5em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: teal;
+    }
+
+    /* ---------- FADE IN ANIMATION ---------- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-out;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- PHẦN TÌM KIẾM (MỚI) ---------- */
+    .search-section {
+      background: url('search-bg.jpg') center/cover no-repeat;
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-box {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      width: 80%;
+      max-width: 1000px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-box:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .search-btn {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    .search-btn:hover {
+      background-color: #004c99;
+      box-shadow: 0 0 10px rgba(0,102,204,0.6);
+    }
+
+    @media (max-width: 600px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- LÝ DO ---------- */
+    .reasons {
+      background: #fff;
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .reasons h2 {
+      font-size: 2em;
+      color: #004d4d;
+      margin-bottom: 40px;
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .reason {
+      background: #f1f8f8;
+      border-radius: 10px;
+      padding: 25px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .reason:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    /* ---------- TƯ VẤN ---------- */
+    .consult {
+      background: #225ec9;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .consult h2 {
+      font-size: 2em;
+    }
+
+    .consult p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .hotline {
+      background: #e53935;
+      padding: 15px 30px;
+      display: inline-block;
+      margin-top: 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .consult button {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      margin-top: 15px;
+      padding: 12px 30px;
+      font-size: 1em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .consult button:hover {
+      background: white;
+      color: #225ec9;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    footer a {
+      color: #00bfa5;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="logo">VNC Office</div>
+    <ul>
+      <li><a href="trangchu.html">Trang chủ</a></li>
+      <li><a href="vanphongcuachungtoi.html">Văn phòng</a></li>
+      <li><a href="#">Liên hệ & Tư vấn</a></li>
+      <li><a href="#">Về chúng tôi</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN TÌM KIẾM -->
+  <section class="search-section fade-in">
+    <div class="search-box">
+      <input type="text" class="search-input" placeholder="Nhập tên văn phòng, ví dụ: V7A01, V8B04...">
+      <div class="search-grid">
+        <select>
+          <option>Tất cả khu</option>
+          <option>KĐT An Hưng</option>
+          <option>Vạn Phúc</option>
+          <option>Galaxy</option>
+        </select>
+        <select>
+          <option>Tất cả diện tích</option>
+          <option>50 - 100 m²</option>
+          <option>100 - 200 m²</option>
+          <option>200+ m²</option>
+        </select>
+        <select>
+          <option>Tất cả giá</option>
+          <option>Dưới 10 triệu</option>
+          <option>10 - 20 triệu</option>
+          <option>Trên 20 triệu</option>
+        </select>
+        <select>
+          <option>Tất cả hướng</option>
+          <option>Đông</option>
+          <option>Tây</option>
+          <option>Nam</option>
+          <option>Bắc</option>
+        </select>
+      </div>
+      <button class="search-btn">TÌM KIẾM</button>
+    </div>
+  </section>
+
+  <!-- LÝ DO NÊN CHỌN CHÚNG TÔI -->
+  <section class="reasons fade-in">
+    <h2>Lý do nên chọn chúng tôi</h2>
+    <div class="reason-grid">
+      <div class="reason">
+        <h3>🏢 Nhiều lựa chọn văn phòng</h3>
+        <p>Hàng trăm văn phòng tại các khu đô thị lớn, phù hợp mọi quy mô doanh nghiệp.</p>
+      </div>
+      <div class="reason">
+        <h3>💼 Tư vấn tận tâm</h3>
+        <p>Đội ngũ chuyên gia hiểu thị trường giúp bạn chọn được vị trí chiến lược nhất.</p>
+      </div>
+      <div class="reason">
+        <h3>📞 Hỗ trợ 24/7</h3>
+        <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn bất kỳ lúc nào, kể cả cuối tuần.</p>
+      </div>
+      <div class="reason">
+        <h3>💰 Chi phí minh bạch</h3>
+        <p>Báo giá rõ ràng, hợp đồng công khai, không phí ẩn hay phát sinh bất ngờ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TƯ VẤN NHANH -->
+  <section class="consult fade-in">
+    <h2>Giúp bạn nhanh chóng tìm được văn phòng phù hợp</h2>
+    <p>Liên hệ <strong>VNC Office</strong> để được tư vấn, khảo sát thực tế và ký hợp đồng thuê phù hợp nhất.</p>
+    <div class="hotline">Hotline: 0932.020.099</div><br>
+    <button>Gửi yêu cầu thuê</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="fade-in">
+    <p>© 2025 VNC Office. All rights reserved.</p>
+    <p>Địa chỉ: Hà Nội, Việt Nam | Email: contact@vncoffice.vn</p>
+    <p>Theo dõi chúng tôi: 
+      <a href="#">Facebook</a> | 
+      <a href="#">LinkedIn</a> | 
+      <a href="#">Zalo</a>
+    </p>
+  </footer>
+
+  <!-- SCRIPT HIỆU ỨNG -->
+  <script>
+    // Fade-in khi load trang
+    window.addEventListener('load', () => {
+      document.getElementById('navbar').style.opacity = 1;
+      document.getElementById('navbar').style.transform = 'translateY(0)';
+    });
+
+    // Hiệu ứng khi cuộn xuống//
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+</body>
+</html>
